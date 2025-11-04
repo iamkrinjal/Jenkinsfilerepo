@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('pull') {
+            steps {
+                git branch: 'main', url: 'https://github.com/iamtruptimane/node-js-app-CICD.git'
+            }
+        }
+        stage('build') {
+            steps {
+                echo 'build-job'
+            }
+        }
+        stage('deploy') {
+            steps {
+                echo 'deploy-job'
+            }
+        }
+    }
+}
